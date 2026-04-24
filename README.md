@@ -216,4 +216,4 @@ docker compose exec app /opt/mlit-geospatial-mcp/.venv/bin/python /app/scripts/c
 
 ## License
 
-この repo 自体の license を決める場合は、別途 `LICENSE` を追加してください。現状は未設定です。
+[MIT](./LICENSE)
