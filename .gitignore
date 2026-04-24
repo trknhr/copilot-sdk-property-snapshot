@@ -1,0 +1,7 @@
+.env
+.env.local
+__pycache__/
+*.pyc
+dist/
+tmp/
+cmd/property-snapshot/zcopilot_*

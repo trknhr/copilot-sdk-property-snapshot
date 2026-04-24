@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>買う前チェックレポート</title>
+    <link rel="stylesheet" href="/static/style.css">
+  </head>
+  <body>
+    <main class="page">
+      <section class="hero">
+        <p class="eyebrow">Japan Property Snapshot</p>
+        <h1>その住所、買う前にひとまず確認。</h1>
+        <p class="lead">相場感、水害リスク、街のルール、生活利便、将来性を、買う前に判断しやすい形でまとめます。</p>
+        <p class="sublead">商品名は「買う前チェックレポート」。結論だけでなく、価格帯、用途地域、学校区、医療機関、災害リスクまで掘り下げます。</p>
+
+        {{if .Authenticated}}
+        <div class="auth-row">
+          <span class="pill ok">GitHub認証済み</span>
+          <form id="logout-form" method="post" action="/auth/logout">
+            <button class="ghost-button" type="submit">ログアウト</button>
+          </form>
+        </div>
+        <form id="report-form" class="panel">
+          <label class="field">
+            <span>住所</span>
+            <input id="address" name="address" type="text" placeholder="例: 東京都千代田区丸の内1-9-1" required>
+          </label>
+          <button class="primary-button" type="submit">買う前チェックを作る</button>
+          <p class="hint">GitHub OAuth トークンを Copilot SDK に渡し、`mlit-geospatial-mcp` から住所周辺データを引いて要約します。</p>
+        </form>
+        {{else}}
+        <div class="panel cta">
+          <p class="cta-copy">Copilot SDK を OAuth GitHub App で使う前提の構成です。</p>
+          <a class="primary-button inline" href="/auth/login">GitHubで認証してはじめる</a>
+        </div>
+        {{end}}
+      </section>
+
+      <section class="explain">
+        <article class="mini-card">
+          <h2>1ページ目</h2>
+          <p>価格感、水害・地盤、街の性格、生活利便、将来性の結論と総評。</p>
+        </article>
+        <article class="mini-card">
+          <h2>2ページ目</h2>
+          <p>価格帯、変動率、駅アクセス、水害・液状化リスクを確認。</p>
+        </article>
+        <article class="mini-card">
+          <h2>3ページ目</h2>
+          <p>用途地域、学校・保育、医療、将来性、現地確認ポイントまで見る。</p>
+        </article>
+      </section>
+
+      <section id="status" class="status" aria-live="polite"></section>
+
+      <section id="result" class="result" hidden>
+        <div class="result-header">
+          <div>
+            <p id="result-report-name" class="eyebrow"></p>
+            <h2 id="result-title"></h2>
+            <p id="result-subtitle" class="result-subtitle"></p>
+          </div>
+          <div class="meta">
+            <p id="result-address"></p>
+            <p id="result-coordinates"></p>
+          </div>
+        </div>
+
+        <section class="page-panel">
+          <div id="report-markdown" class="markdown-body"></div>
+        </section>
+
+        <section class="page-panel">
+          <h3>前提メモ</h3>
+          <ul id="disclaimers" class="plain-list"></ul>
+          <h3>参照シグナル</h3>
+          <ul id="sources" class="plain-list"></ul>
+        </section>
+      </section>
+    </main>
+    <script src="/static/app.js"></script>
+  </body>
+</html>

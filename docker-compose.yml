@@ -1,0 +1,15 @@
+services:
+  app:
+    build:
+      context: .
+      args:
+        MLIT_GEOSPATIAL_MCP_REF: ${MLIT_GEOSPATIAL_MCP_REF:-main}
+    env_file:
+      - .env
+    environment:
+      APP_BASE_URL: ${APP_BASE_URL:-http://localhost:8080}
+      GITHUB_CALLBACK_URL: ${GITHUB_CALLBACK_URL:-http://localhost:8080/auth/callback}
+      MLIT_PYTHON_PATH: /opt/mlit-geospatial-mcp/.venv/bin/python
+      MLIT_SERVER_PATH: /opt/mlit-geospatial-mcp/src/server.py
+    ports:
+      - "8080:8080"
